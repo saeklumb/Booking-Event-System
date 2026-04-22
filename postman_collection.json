@@ -1,0 +1,56 @@
+{
+  "info": {
+    "_postman_id": "2f6e1229-9b9c-4f4f-b345-2d8f5b51f8ef",
+    "name": "Booking Event System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Create Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Idempotency-Key", "value": "c2adf8c5-1f2e-4f4f-9f12-21e89f100001"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"user_id\":1,\"listing_id\":101,\"start_date\":\"2026-05-01\",\"end_date\":\"2026-05-05\",\"guests\":2}"
+        },
+        "url": "{{baseUrl}}/api/v1/bookings"
+      }
+    },
+    {
+      "name": "Get Booking",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/bookings/1"
+      }
+    },
+    {
+      "name": "Cancel Booking",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/bookings/1/cancel"
+      }
+    },
+    {
+      "name": "Popular Listings",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/listings/popular"
+      }
+    }
+  ],
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"}
+  ]
+}
+
